@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<%# layouts/dashboard-header.ejs - opening half of the authenticated dashboard shell.
+    Every protected page includes this at the top and dashboard-footer.ejs at the
+    bottom. This split-include pattern stands in for a true layout engine since
+    plain EJS has no native template inheritance. %>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: title }) %>
+</head>
+<body>
+  <div class="app-shell">
+    <%- include('../partials/sidebar', { title: title, user: typeof user !== 'undefined' ? user : null, product: typeof product !== 'undefined' ? product : null }) %>
+
+    <div class="app-main">
+      <%- include('../partials/topbar', { title: title, user: typeof user !== 'undefined' ? user : null }) %>
+
+      <main class="app-content">
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="alert alert-shopify-danger" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> <%= error %>
+          </div>
+        <% } %>
+        <% if (typeof info !== 'undefined' && info) { %>
+          <div class="alert alert-shopify-info" role="alert">
+            <i class="bi bi-info-circle-fill"></i> <%= info %>
+          </div>
+        <% } %>

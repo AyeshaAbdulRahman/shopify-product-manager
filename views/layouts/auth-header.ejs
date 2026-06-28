@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<%# layouts/auth-header.ejs - opening half of the centered auth-page shell
+    (login, signup, reset password). %>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: title }) %>
+</head>
+<body class="auth-body">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <i class="bi bi-bag-check-fill"></i>
+        <span>Product Manager</span>
+      </div>
+
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-shopify-danger" role="alert">
+          <i class="bi bi-exclamation-triangle-fill"></i> <%= error %>
+        </div>
+      <% } %>
+      <% if (typeof info !== 'undefined' && info) { %>
+        <div class="alert alert-shopify-info" role="alert">
+          <i class="bi bi-info-circle-fill"></i> <%= info %>
+        </div>
+      <% } %>

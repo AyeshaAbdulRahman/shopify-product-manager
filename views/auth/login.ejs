@@ -1,0 +1,39 @@
+<%- include('../layouts/auth-header') %>
+
+<h2 class="auth-title">Welcome back</h2>
+<p class="auth-subtitle">Log in to manage your products.</p>
+
+<form action="/login" method="POST" class="auth-form">
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <input
+      type="email"
+      class="form-control"
+      id="email"
+      name="email"
+      placeholder="you@example.com"
+      value="<%= typeof formData !== 'undefined' && formData.email ? formData.email : '' %>"
+      required
+    >
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" required>
+  </div>
+
+  <button type="submit" class="btn btn-shopify w-100">Log In</button>
+
+  <div class="auth-links">
+    <a href="/reset-password">Forgot password?</a>
+    <span class="auth-links-divider">&middot;</span>
+    <a href="/signup">Create an account</a>
+  </div>
+</form>
+
+<div class="auth-demo-hint">
+  <strong>Demo credentials</strong> <br>
+  Admin: <code>admin@example.com</code> / <code>Password123</code><br>
+  User: <code>user@example.com</code> / <code>Password123</code>
+</div>
+
+<%- include('../layouts/auth-footer') %>

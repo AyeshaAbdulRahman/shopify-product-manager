@@ -1,0 +1,44 @@
+{
+  "name": "shopify-product-manager",
+  "version": "1.0.0",
+  "description": "A Shopify-inspired Product Management Application built with Node.js, Express, SQLite and EJS.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node database/seed.js",
+    "test": "jest --runInBand"
+  },
+  "keywords": [
+    "shopify",
+    "product-management",
+    "express",
+    "sqlite",
+    "jwt",
+    "nodejs"
+  ],
+  "author": "Senior Full Stack Engineer",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.2.0",
+    "express-validator": "^7.1.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0",
+    "supertest": "^6.3.4"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

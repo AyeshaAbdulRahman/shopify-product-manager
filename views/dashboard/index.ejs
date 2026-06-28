@@ -1,0 +1,70 @@
+<%- include('../layouts/dashboard-header') %>
+
+<div class="stat-cards-grid">
+  <div class="stat-card">
+    <div class="stat-card-icon stat-card-icon-total"><i class="bi bi-box-seam"></i></div>
+    <div class="stat-card-value"><%= stats.total %></div>
+    <div class="stat-card-label">Total Products</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon stat-card-icon-active"><i class="bi bi-check-circle"></i></div>
+    <div class="stat-card-value"><%= stats.active %></div>
+    <div class="stat-card-label">Active</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon stat-card-icon-draft"><i class="bi bi-file-earmark"></i></div>
+    <div class="stat-card-value"><%= stats.draft %></div>
+    <div class="stat-card-label">Draft</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon stat-card-icon-archived"><i class="bi bi-archive"></i></div>
+    <div class="stat-card-value"><%= stats.archived %></div>
+    <div class="stat-card-label">Archived</div>
+  </div>
+</div>
+
+<div class="card-panel">
+  <div class="card-panel-header">
+    <h2>Recent Products</h2>
+    <a href="/products" class="card-panel-link">View all <i class="bi bi-arrow-right"></i></a>
+  </div>
+
+  <% if (recentProducts.length === 0) { %>
+    <div class="empty-state">
+      <i class="bi bi-inbox"></i>
+      <p>No products yet. <% if (user.role === 'admin') { %><a href="/products/new">Add your first product</a>.<% } %></p>
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table shopify-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Status</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentProducts.forEach(function(p) { %>
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <img src="<%= p.image || 'https://placehold.co/40x40/e3e3e3/8a8a8a?text=%20' %>" alt="" class="product-thumb">
+                  <span><%= p.title %></span>
+                </div>
+              </td>
+              <td><span class="status-badge status-<%= p.status %>"><%= p.status %></span></td>
+              <td>$<%= Number(p.price).toFixed(2) %></td>
+              <td><%= p.quantity %></td>
+              <td class="text-end"><a href="/products/<%= p.id %>" class="btn btn-sm btn-outline-shopify">View</a></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../layouts/dashboard-footer') %>

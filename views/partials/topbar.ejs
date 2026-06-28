@@ -1,0 +1,11 @@
+<%# partials/topbar.ejs - top header bar shown on every authenticated page %>
+<header class="app-topbar">
+  <h1 class="topbar-title"><%= title %></h1>
+  <div class="topbar-actions">
+    <% if (typeof user !== 'undefined' && user && user.role === 'admin' && title !== 'Add Product') { %>
+    <a href="/products/new" class="btn btn-shopify">
+      <i class="bi bi-plus-lg"></i> Add Product
+    </a>
+    <% } %>
+  </div>
+</header>

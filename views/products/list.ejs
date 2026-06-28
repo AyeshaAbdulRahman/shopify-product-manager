@@ -1,0 +1,101 @@
+<%- include('../layouts/dashboard-header') %>
+
+<div class="card-panel">
+  <form action="/products" method="GET" class="filter-bar">
+    <input
+      type="text"
+      name="search"
+      class="form-control filter-search"
+      placeholder="Search products by title or description..."
+      value="<%= query.search || '' %>"
+    >
+
+    <select name="status" class="form-select filter-select">
+      <option value="">All statuses</option>
+      <% statuses.forEach(function(s) { %>
+        <option value="<%= s %>" <%= query.status === s ? 'selected' : '' %>><%= s.charAt(0).toUpperCase() + s.slice(1) %></option>
+      <% }); %>
+    </select>
+
+    <select name="sortBy" class="form-select filter-select">
+      <option value="createdAt" <%= query.sortBy === 'createdAt' ? 'selected' : '' %>>Date created</option>
+      <option value="title" <%= query.sortBy === 'title' ? 'selected' : '' %>>Title</option>
+      <option value="price" <%= query.sortBy === 'price' ? 'selected' : '' %>>Price</option>
+      <option value="quantity" <%= query.sortBy === 'quantity' ? 'selected' : '' %>>Quantity</option>
+    </select>
+
+    <select name="order" class="form-select filter-select">
+      <option value="DESC" <%= (query.order || 'DESC').toUpperCase() === 'DESC' ? 'selected' : '' %>>Descending</option>
+      <option value="ASC" <%= (query.order || '').toUpperCase() === 'ASC' ? 'selected' : '' %>>Ascending</option>
+    </select>
+
+    <button type="submit" class="btn btn-shopify">Apply</button>
+    <a href="/products" class="btn btn-outline-shopify">Reset</a>
+  </form>
+
+  <% if (products.length === 0) { %>
+    <div class="empty-state">
+      <i class="bi bi-inbox"></i>
+      <p>No products found<% if (query.search) { %> for "<%= query.search %>"<% } %>.</p>
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table shopify-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Vendor</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(function(p) { %>
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <img src="<%= p.image || 'https://placehold.co/40x40/e3e3e3/8a8a8a?text=%20' %>" alt="" class="product-thumb">
+                  <a href="/products/<%= p.id %>"><%= p.title %></a>
+                </div>
+              </td>
+              <td><%= p.vendor || '—' %></td>
+              <td><%= p.category || '—' %></td>
+              <td><span class="status-badge status-<%= p.status %>"><%= p.status %></span></td>
+              <td>$<%= Number(p.price).toFixed(2) %></td>
+              <td><%= p.quantity %></td>
+              <td class="text-end">
+                <a href="/products/<%= p.id %>" class="btn btn-sm btn-outline-shopify"><i class="bi bi-eye"></i></a>
+                <% if (typeof user !== 'undefined' && user && user.role === 'admin') { %>
+                  <a href="/products/<%= p.id %>/edit" class="btn btn-sm btn-outline-shopify"><i class="bi bi-pencil"></i></a>
+                  <form action="/products/<%= p.id %>/delete" method="POST" class="d-inline delete-product-form">
+                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pagination-bar">
+      <span class="pagination-info">
+        Page <%= pagination.currentPage %> of <%= pagination.totalPages %> (<%= pagination.totalItems %> total)
+      </span>
+      <div class="pagination-controls">
+        <% const baseQuery = Object.assign({}, query); %>
+        <% baseQuery.page = pagination.currentPage - 1; %>
+        <a class="btn btn-sm btn-outline-shopify <%= !pagination.hasPrevPage ? 'disabled' : '' %>"
+           href="/products?<%= new URLSearchParams(baseQuery).toString() %>">Previous</a>
+        <% baseQuery.page = pagination.currentPage + 1; %>
+        <a class="btn btn-sm btn-outline-shopify <%= !pagination.hasNextPage ? 'disabled' : '' %>"
+           href="/products?<%= new URLSearchParams(baseQuery).toString() %>">Next</a>
+      </div>
+    </nav>
+  <% } %>
+</div>
+
+<%- include('../layouts/dashboard-footer') %>

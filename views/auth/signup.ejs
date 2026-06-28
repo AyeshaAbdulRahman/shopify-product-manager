@@ -1,0 +1,51 @@
+<%- include('../layouts/auth-header') %>
+
+<h2 class="auth-title">Create your account</h2>
+<p class="auth-subtitle">Start managing products in minutes.</p>
+
+<form action="/signup" method="POST" class="auth-form">
+  <div class="mb-3">
+    <label for="name" class="form-label">Full name</label>
+    <input
+      type="text"
+      class="form-control"
+      id="name"
+      name="name"
+      placeholder="Jane Doe"
+      value="<%= typeof formData !== 'undefined' && formData.name ? formData.name : '' %>"
+      required
+    >
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <input
+      type="email"
+      class="form-control"
+      id="email"
+      name="email"
+      placeholder="you@example.com"
+      value="<%= typeof formData !== 'undefined' && formData.email ? formData.email : '' %>"
+      required
+    >
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" class="form-control" id="password" name="password" placeholder="At least 6 characters" minlength="6" required>
+  </div>
+  <div class="mb-3">
+    <label for="role" class="form-label">Account type</label>
+    <select class="form-select" id="role" name="role">
+      <option value="user" selected>User (browse products)</option>
+      <option value="admin">Admin (full product management)</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-shopify w-100">Sign Up</button>
+
+  <div class="auth-links">
+    <span>Already have an account?</span>
+    <a href="/login">Log in</a>
+  </div>
+</form>
+
+<%- include('../layouts/auth-footer') %>

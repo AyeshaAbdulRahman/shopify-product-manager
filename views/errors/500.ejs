@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head', { title: title }) %>
+</head>
+<body class="error-body">
+  <div class="error-page">
+    <div class="error-code">500</div>
+    <h1>Something Went Wrong</h1>
+    <p><%= typeof message !== 'undefined' && message ? message : 'An unexpected server error occurred. Please try again.' %></p>
+    <a href="/dashboard" class="btn btn-shopify">Go to Dashboard</a>
+  </div>
+</body>
+</html>

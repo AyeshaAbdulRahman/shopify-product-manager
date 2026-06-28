@@ -1,0 +1,35 @@
+<%- include('../layouts/dashboard-header') %>
+
+<div class="card-panel card-panel-narrow">
+  <div class="product-detail-grid">
+    <div class="product-detail-image">
+      <img src="<%= product.image || 'https://placehold.co/400x400/e3e3e3/8a8a8a?text=No+Image' %>" alt="<%= product.title %>">
+    </div>
+    <div class="product-detail-info">
+      <span class="status-badge status-<%= product.status %>"><%= product.status %></span>
+      <h2><%= product.title %></h2>
+      <p class="product-detail-price">$<%= Number(product.price).toFixed(2) %></p>
+      <p class="product-detail-description"><%= product.description || 'No description provided.' %></p>
+
+      <dl class="product-detail-meta">
+        <dt>Vendor</dt><dd><%= product.vendor || '—' %></dd>
+        <dt>Category</dt><dd><%= product.category || '—' %></dd>
+        <dt>Quantity in stock</dt><dd><%= product.quantity %></dd>
+        <dt>Created</dt><dd><%= new Date(product.createdAt).toLocaleString() %></dd>
+        <dt>Last updated</dt><dd><%= new Date(product.updatedAt).toLocaleString() %></dd>
+      </dl>
+
+      <div class="form-actions">
+        <a href="/products" class="btn btn-outline-shopify">Back to Products</a>
+        <% if (typeof user !== 'undefined' && user && user.role === 'admin') { %>
+          <a href="/products/<%= product.id %>/edit" class="btn btn-shopify">Edit Product</a>
+          <form action="/products/<%= product.id %>/delete" method="POST" class="d-inline delete-product-form">
+            <button type="submit" class="btn btn-outline-danger">Delete</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../layouts/dashboard-footer') %>

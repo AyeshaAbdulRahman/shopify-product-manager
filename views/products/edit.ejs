@@ -1,0 +1,58 @@
+<%- include('../layouts/dashboard-header') %>
+
+<div class="card-panel card-panel-narrow">
+  <form action="/products/<%= product.id %>/edit" method="POST" class="product-form">
+    <div class="row">
+      <div class="col-md-8 mb-3">
+        <label for="title" class="form-label">Title *</label>
+        <input type="text" class="form-control" id="title" name="title" required value="<%= product.title %>">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="status" class="form-label">Status</label>
+        <select class="form-select" id="status" name="status">
+          <% statuses.forEach(function(s) { %>
+            <option value="<%= s %>" <%= product.status === s ? 'selected' : '' %>>
+              <%= s.charAt(0).toUpperCase() + s.slice(1) %>
+            </option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="3"><%= product.description || '' %></textarea>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <label for="price" class="form-label">Price ($) *</label>
+        <input type="number" step="0.01" min="0.01" class="form-control" id="price" name="price" required value="<%= product.price %>">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label for="quantity" class="form-label">Quantity *</label>
+        <input type="number" step="1" min="0" class="form-control" id="quantity" name="quantity" required value="<%= product.quantity %>">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label for="vendor" class="form-label">Vendor</label>
+        <input type="text" class="form-control" id="vendor" name="vendor" value="<%= product.vendor || '' %>">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label for="category" class="form-label">Category</label>
+        <input type="text" class="form-control" id="category" name="category" value="<%= product.category || '' %>">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="image" class="form-label">Image URL</label>
+      <input type="url" class="form-control" id="image" name="image" placeholder="https://..." value="<%= product.image || '' %>">
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-shopify">Save Changes</button>
+      <a href="/products/<%= product.id %>" class="btn btn-outline-shopify">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../layouts/dashboard-footer') %>
